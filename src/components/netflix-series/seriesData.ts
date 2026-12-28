@@ -265,11 +265,6 @@ export const certifications: Certification[] = [
     link: "https://github.com/Jaspreet-Bhatia-SI",
     image: "/certificates/cloud-computing.jpg",
   },
-  {
-    issuer: "JBSI",
-    name: "Full-Stack AI & RAG Systems Portfolio — Verified Repositories",
-    link: "https://github.com/Jaspreet-Bhatia-SI",
-  },
 ];
 
 export type Skill = { name: string; mono: string; note?: string };
