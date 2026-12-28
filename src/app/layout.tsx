@@ -33,23 +33,40 @@ const baskerville = Libre_Baskerville({
 });
 
 export const metadata: Metadata = {
-  title: "Jaspreet Bhatia (JBSI) — Full-Stack AI Developer & Cloud Engineer",
+  metadataBase: new URL("https://jbsi-netflix-series.vercel.app"),
+  title: "Jaspreet Bhatia — The Series | Full-Stack AI Developer",
   description:
-    "Portfolio of Jaspreet Bhatia (JBSI) — Building autonomous AI agents, scalable full-stack platforms like Foodzie & Curator AI, and developer CLI tools.",
+    "Interactive Netflix Series portfolio of Jaspreet Bhatia — Full-Stack AI Developer & Cloud Engineer featuring seasons, originals, skills & resume.",
   keywords: [
     "Jaspreet Bhatia",
     "JBSI",
+    "Netflix Series Portfolio",
     "Full-Stack AI Developer",
-    "Cloud Engineer",
     "Curator AI",
     "Foodzie",
-    "Next.js Portfolio",
   ],
   openGraph: {
-    title: "Jaspreet Bhatia (JBSI) — Full-Stack AI Developer & Cloud Engineer",
+    title: "JASPREET BHATIA: THE SERIES — Full-Stack AI Developer",
     description:
-      "Autonomous AI agents, full-stack platforms, and cloud infrastructure engineered by Jaspreet Bhatia.",
+      "A JBSI Original • Explore projects, skills, O7 Services training & resume in an interactive streaming series experience.",
+    url: "https://jbsi-netflix-series.vercel.app",
+    siteName: "Jaspreet Bhatia — The Series",
     type: "website",
+    images: [
+      {
+        url: "/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jaspreet Bhatia — The Series Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "JASPREET BHATIA: THE SERIES — Full-Stack AI Developer",
+    description:
+      "A JBSI Original • Explore projects, skills, O7 Services training & resume.",
+    images: ["/og-preview.jpg"],
   },
 };
 
