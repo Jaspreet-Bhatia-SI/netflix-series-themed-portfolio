@@ -356,8 +356,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "PHP", mono: "Ph" },
       { name: "HTML", mono: "Ht" },
       { name: "CSS", mono: "Cs" },
-      { name: "Java", mono: "Jv" },
       { name: "Bash", mono: "Sh" },
+      { name: "Java", mono: "Jv" },
     ],
   },
 ];
