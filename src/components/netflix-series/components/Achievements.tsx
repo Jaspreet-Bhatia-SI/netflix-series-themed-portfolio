@@ -84,7 +84,7 @@ export default function Achievements() {
           <p className="text-xs text-smoke">{issuers.join(' · ')}</p>
         </div>
         <div className="group/rail relative">
-          <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
+          <div ref={rail} className="rail gutter flex snap-x gap-4 overflow-x-auto py-5">
             {certifications.map((c, i) =>
               c.image ? (
                 <motion.button
@@ -92,17 +92,28 @@ export default function Achievements() {
                   type="button"
                   onClick={() => setSelectedCert(c)}
                   data-cursor="link"
-                  className="group relative flex w-[230px] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-xl bg-ink-2 p-4 text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-crimson-2/60"
+                  className="group relative flex w-[260px] shrink-0 snap-start cursor-pointer flex-col justify-between overflow-hidden rounded-xl bg-ink-2 p-3 text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-crimson-2/70 sm:w-[290px]"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
-                    <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-black/60">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    <span className="absolute left-2 top-2 rounded bg-black/75 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-crimson-2 backdrop-blur">
+                      {c.issuer}
+                    </span>
+                    <span className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] text-bone">
+                      ↗
+                    </span>
                   </div>
-                  <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
+                  <p className="mt-3 text-sm font-medium leading-snug text-bone">{c.name}</p>
                 </motion.button>
               ) : (
                 <motion.a
