@@ -11,7 +11,7 @@ export default function TopPicks() {
   const rail = useRef<HTMLDivElement>(null);
   return (
     <>
-      <SectionHeading kicker="Top 10 · from the resume" title="Jaspreet's Top Picks" />
+      <SectionHeading kicker="Top 10 · from the portfolio" title="Jaspreet Bhatia's Top Picks" />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-2 overflow-x-auto py-6">
           {topPicks.map((pick, i) => (
