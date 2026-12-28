@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { achievements, certifications, type Certification } from '../seriesData';
 import { EASE, SectionHeading, Tilt } from './fx';
@@ -141,53 +142,57 @@ export default function Achievements() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {selectedCert && selectedCert.image && (
-          <motion.div
-            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedCert(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedCert.name}
-          >
-            <motion.div
-              className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-ink-2 p-4 shadow-2xl sm:p-6"
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.25, ease: EASE }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">
-                    {selectedCert.issuer} &bull; Verified Certificate
-                  </p>
-                  <h4 className="mt-0.5 text-sm font-semibold text-bone sm:text-base">
-                    {selectedCert.name}
-                  </h4>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedCert(null)}
-                  className="cursor-pointer rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-bone transition hover:bg-white/10"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedCert && selectedCert.image && (
+              <motion.div
+                className="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 p-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelectedCert(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selectedCert.name}
+              >
+                <motion.div
+                  className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/20 bg-[#121218] p-4 shadow-2xl sm:p-6"
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.96, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: EASE }}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  Close &times;
-                </button>
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={selectedCert.image}
-                alt={selectedCert.name}
-                className="max-h-[75vh] w-full rounded-lg bg-white object-contain"
-              />
-            </motion.div>
-          </motion.div>
+                  <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">
+                        {selectedCert.issuer} &bull; Verified Certificate
+                      </p>
+                      <h4 className="mt-0.5 text-sm font-semibold text-bone sm:text-base">
+                        {selectedCert.name}
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCert(null)}
+                      className="cursor-pointer rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-bone transition hover:bg-white/10"
+                    >
+                      Close &times;
+                    </button>
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={selectedCert.image}
+                    alt={selectedCert.name}
+                    className="max-h-[75vh] w-full rounded-lg bg-white object-contain"
+                  />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }
