@@ -174,7 +174,7 @@ export const projects: Project[] = [
   },
   {
     id: "file-compressor",
-    title: "JBSI File Compressor",
+    title: "File Compressor and Format Converter",
     year: "2026",
     genre: "CLI • WebAssembly • Tooling",
     logline:
@@ -194,7 +194,7 @@ export const projects: Project[] = [
       { value: "0 Uploads", label: "client-side Web Studio" },
       { value: "CLI + Web", label: "dual distribution" },
     ],
-    github: "https://github.com/Jaspreet-Bhatia-SI/compressor",
+    github: "https://github.com/Jaspreet-Bhatia-SI/file-compressor-and-format-converter",
     palette: { from: "#051a14", via: "#0f5e45", to: "#050908", accent: "#46e3a8" },
     motif: "flow",
   },
@@ -363,7 +363,7 @@ export const skillCategories: SkillCategory[] = [
 ];
 
 export const skillEvidence: Record<string, string[]> = {
-  Python: ["Chat with PDF RAG Agent", "JBSI File Compressor", "O7 Services AI & ML"],
+  Python: ["Chat with PDF RAG Agent", "File Compressor and Format Converter", "O7 Services AI & ML"],
   LangChain: ["Chat with PDF RAG Agent"],
   ChromaDB: ["Chat with PDF RAG Agent"],
   "Hugging Face": ["Chat with PDF RAG Agent"],
@@ -372,7 +372,7 @@ export const skillEvidence: Record<string, string[]> = {
   React: ["Curator AI Suite"],
   TypeScript: ["JBSI Portfolio"],
   "Tailwind CSS": ["JBSI Prints", "JBSI Portfolio"],
-  "HTML / CSS / JS": ["SBBSU Live Portals", "JBSI File Compressor"],
+  "HTML / CSS / JS": ["SBBSU Live Portals", "File Compressor and Format Converter"],
   FastAPI: ["Curator AI Suite"],
   "Express.js": ["Foodzie Platform"],
   "Node.js": ["Curator AI Suite"],
@@ -384,7 +384,7 @@ export const skillEvidence: Record<string, string[]> = {
   MySQL: ["SBBSU Live Portals"],
   phpMyAdmin: ["SBBSU Live Portals"],
   Supabase: ["Foodzie Platform"],
-  FFmpeg: ["Curator AI Suite", "JBSI File Compressor"],
+  FFmpeg: ["Curator AI Suite", "File Compressor and Format Converter"],
 };
 
 const crimson: Palette = { from: "#2a0610", via: "#7a0f24", to: "#0b0710", accent: "#ff3d5a" };
@@ -493,7 +493,7 @@ export const seasons: Season[] = [
         code: "S04 E02",
         title: "Foodzie & JBSI Tools",
         description:
-          "Built Foodzie.store, JBSI File Compressor, JBSI Prints, and ML Algorithm Universe.",
+          "Built Foodzie.store, File Compressor and Format Converter, JBSI Prints, and ML Algorithm Universe.",
         tags: ["Next.js", "PostgreSQL", "Python CLI"],
         runtime: "Shipped",
         palette: crimson,
@@ -512,7 +512,7 @@ export const topPicks: TopPick[] = [
   { label: "Live Experience", title: "SBBSU Web Dev", detail: "Part-Time • PHP, MySQL, Plesk", palette: violet },
   { label: "AI Training", title: "O7 Services", detail: "AI & ML • Dec 2025 – May 2026", palette: crimson },
   { label: "Cloud Training", title: "O7 Services", detail: "Cloud Computing • 2026", palette: ocean },
-  { label: "Utility Suite", title: "Compressor", detail: "8+ Codecs • CLI & WebAssembly", palette: amber },
+  { label: "Utility Suite", title: "File Compressor & Converter", detail: "8+ Codecs • CLI & WebAssembly", palette: amber },
 ];
 
 export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
