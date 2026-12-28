@@ -250,18 +250,20 @@ export const achievements: Achievement[] = [
   },
 ];
 
-export type Certification = { issuer: string; name: string; link: string };
+export type Certification = { issuer: string; name: string; link: string; image?: string };
 
 export const certifications: Certification[] = [
   {
     issuer: "O7 Services",
     name: "AI, Machine Learning & Generative AI (Dec 2025 – May 2026)",
     link: "https://github.com/Jaspreet-Bhatia-SI",
+    image: "/certificates/python-ai-ml-data-science.jpg",
   },
   {
     issuer: "O7 Services",
     name: "Cloud Computing & Linux Server Deployment (2026)",
     link: "https://github.com/Jaspreet-Bhatia-SI",
+    image: "/certificates/cloud-computing.jpg",
   },
   {
     issuer: "JBSI",

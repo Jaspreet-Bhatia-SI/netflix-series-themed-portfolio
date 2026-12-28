@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from 'react';
-import { motion } from 'framer-motion';
-import { achievements, certifications } from '../seriesData';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { achievements, certifications, type Certification } from '../seriesData';
 import { EASE, SectionHeading, Tilt } from './fx';
 import { RailButtons } from './Rail';
 
@@ -19,7 +19,17 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
 
 export default function Achievements() {
   const rail = useRef<HTMLDivElement>(null);
+  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
   const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
+
+  useEffect(() => {
+    if (!selectedCert) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedCert(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedCert]);
 
   return (
     <>
@@ -75,30 +85,98 @@ export default function Achievements() {
         </div>
         <div className="group/rail relative">
           <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
-            {certifications.map((c, i) => (
-              <motion.a
-                key={c.name}
-                href={c.link}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="link"
-                className="group relative flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
-                  <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
-                </div>
-                <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
-              </motion.a>
-            ))}
+            {certifications.map((c, i) =>
+              c.image ? (
+                <motion.button
+                  key={c.name}
+                  type="button"
+                  onClick={() => setSelectedCert(c)}
+                  data-cursor="link"
+                  className="group relative flex w-[230px] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-xl bg-ink-2 p-4 text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-crimson-2/60"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
+                    <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
+                  </div>
+                  <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
+                </motion.button>
+              ) : (
+                <motion.a
+                  key={c.name}
+                  href={c.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="link"
+                  className="group relative flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
+                    <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
+                  </div>
+                  <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
+                </motion.a>
+              )
+            )}
           </div>
           <RailButtons rail={rail} />
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedCert && selectedCert.image && (
+          <motion.div
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCert(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.name}
+          >
+            <motion.div
+              className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-ink-2 p-4 shadow-2xl sm:p-6"
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.25, ease: EASE }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">
+                    {selectedCert.issuer} &bull; Verified Certificate
+                  </p>
+                  <h4 className="mt-0.5 text-sm font-semibold text-bone sm:text-base">
+                    {selectedCert.name}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  className="cursor-pointer rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-bone transition hover:bg-white/10"
+                >
+                  Close &times;
+                </button>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={selectedCert.image}
+                alt={selectedCert.name}
+                className="max-h-[75vh] w-full rounded-lg bg-white object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
