@@ -3,7 +3,7 @@ export type Palette = { from: string; via: string; to: string; accent: string };
 export const profile = {
   fullName: "Jaspreet Bhatia",
   displayName: "Jaspreet Bhatia",
-  firstName: "JASPREET",
+  firstName: "JASPREET BHATIA",
   seriesTag: "THE SERIES",
   originalLabel: "A JBSI ORIGINAL",
   role: "Full-Stack AI Developer & Cloud Engineer",
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     stack: ["FastAPI", "React", "Groq LLM", "Node.js", "FFmpeg"],
     build: [
       "Built an agentic AI ecosystem under JBSI that dynamically generates structured educational roadmaps and curated media playlists from natural language queries.",
-      "Augmented by real-time web search (RAG) via FastAPI, React web graphs, and a companion Terminal CLI (curator-jbsi-cli) with FFmpeg media extraction.",
+      "Augmented by real-time web search (RAG) via FastAPI, React web graphs, and a companion Terminal CLI (curator-cli) with FFmpeg media extraction.",
     ],
     features: [
       "Dual-platform Web & Terminal CLI",
