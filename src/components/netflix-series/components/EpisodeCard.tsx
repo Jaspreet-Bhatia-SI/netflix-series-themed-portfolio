@@ -5,11 +5,23 @@ import type { Episode } from '../seriesData';
 import { EASE, Tilt } from './fx';
 import { PosterBackdrop } from './Poster';
 
-export default function EpisodeCard({ episode, index }: { episode: Episode; index: number }) {
+export default function EpisodeCard({
+  episode,
+  index,
+  onOpenCert,
+}: {
+  episode: Episode;
+  index: number;
+  onOpenCert?: (episode: Episode) => void;
+}) {
   const [season, ep] = episode.code.split(' ');
+  const hasCert = Boolean(episode.certificateImage && onOpenCert);
   return (
     <motion.article
-      className="w-[80vw] shrink-0 snap-start sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw]"
+      onClick={hasCert ? () => onOpenCert?.(episode) : undefined}
+      className={`w-[80vw] shrink-0 snap-start sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] ${
+        hasCert ? 'cursor-pointer' : ''
+      }`}
       initial={{ opacity: 0, y: 30, rotateY: -8 }}
       animate={{ opacity: 1, y: 0, rotateY: 0 }}
       transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
@@ -36,12 +48,19 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
               </span>
             </div>
             <p className="text-sm leading-relaxed text-bone/80">{episode.description}</p>
-            <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
-              {episode.tags.map((t) => (
-                <span key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-mist">
-                  {t}
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+              <div className="flex flex-wrap gap-1.5">
+                {episode.tags.map((t) => (
+                  <span key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-mist">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {hasCert && (
+                <span className="text-xs font-semibold text-crimson-2 underline decoration-crimson-2/50 underline-offset-4 group-hover:text-bone">
+                  View Certificate ↗
                 </span>
-              ))}
+              )}
             </div>
           </div>
         </div>

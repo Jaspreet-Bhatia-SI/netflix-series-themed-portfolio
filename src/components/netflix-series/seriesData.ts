@@ -400,6 +400,7 @@ export type Episode = {
   tags: string[];
   runtime: string;
   palette: Palette;
+  certificateImage?: string;
 };
 
 export type Season = {
@@ -459,6 +460,7 @@ export const seasons: Season[] = [
         tags: ["Python", "ML", "GenAI", "RAG"],
         runtime: "Dec 2025 – May 2026",
         palette: crimson,
+        certificateImage: "/certificates/python-ai-ml-data-science.jpg",
       },
       {
         code: "S03 E02",
@@ -468,6 +470,7 @@ export const seasons: Season[] = [
         tags: ["Linux", "NGINX", "SSL/TLS"],
         runtime: "2026",
         palette: ocean,
+        certificateImage: "/certificates/cloud-computing.jpg",
       },
     ],
   },

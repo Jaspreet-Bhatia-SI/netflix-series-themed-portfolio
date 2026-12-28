@@ -1,16 +1,26 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { seasons } from '../seriesData';
+import { seasons, type Episode } from '../seriesData';
 import { EASE, SectionHeading } from './fx';
 import EpisodeCard from './EpisodeCard';
 import { RailButtons } from './Rail';
 
 export default function Seasons() {
   const [active, setActive] = useState(seasons.length - 2);
+  const [selectedEp, setSelectedEp] = useState<Episode | null>(null);
   const season = seasons[active];
   const rail = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!selectedEp) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedEp(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedEp]);
 
   return (
     <>
@@ -63,12 +73,65 @@ export default function Seasons() {
           <div className="group/rail relative">
             <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-4 overflow-x-auto py-8 [perspective:1200px]">
               {season.episodes.map((e, i) => (
-                <EpisodeCard key={e.code} episode={e} index={i} />
+                <EpisodeCard
+                  key={e.code}
+                  episode={e}
+                  index={i}
+                  onOpenCert={(ep) => setSelectedEp(ep)}
+                />
               ))}
             </div>
             <RailButtons rail={rail} />
           </div>
         </motion.div>
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selectedEp && selectedEp.certificateImage && (
+          <motion.div
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedEp(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedEp.title}
+          >
+            <motion.div
+              className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-ink-2 p-4 shadow-2xl sm:p-6"
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.25, ease: EASE }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">
+                    O7 Services IT Company &bull; {selectedEp.runtime}
+                  </p>
+                  <h4 className="mt-0.5 text-sm font-semibold text-bone sm:text-base">
+                    {selectedEp.title}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedEp(null)}
+                  className="cursor-pointer rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-bone transition hover:bg-white/10"
+                >
+                  Close &times;
+                </button>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={selectedEp.certificateImage}
+                alt={selectedEp.title}
+                className="max-h-[75vh] w-full rounded-lg bg-white object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </>
   );
