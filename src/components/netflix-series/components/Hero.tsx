@@ -126,7 +126,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         <motion.div variants={item} className="mb-3 text-lg">
           <SeriesMark />
         </motion.div>
-        <motion.h1 variants={item} className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(2.8rem, 8.5vw, 7.6rem)' }}>
+        <motion.h1 variants={item} className="break-words font-display leading-[0.84] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(2.35rem, 8vw, 7.6rem)' }}>
           <span className="shimmer-text">{profile.firstName}</span>
         </motion.h1>
         <motion.p variants={item} className="mt-1 font-sans text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base">

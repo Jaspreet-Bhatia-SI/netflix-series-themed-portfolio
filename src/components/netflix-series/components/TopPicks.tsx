@@ -30,14 +30,14 @@ export default function TopPicks() {
               >
                 {i + 1}
               </span>
-              <div className="relative z-10 h-[85%] w-[150px] overflow-hidden rounded-lg shadow-[-12px_0_30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 sm:w-[180px]">
+              <div className="relative z-10 h-[85%] w-[175px] overflow-hidden rounded-lg shadow-[-12px_0_30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 sm:w-[205px]">
                 <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
                   <PosterBackdrop palette={pick.palette} />
                 </div>
-                <div className="absolute inset-0 flex flex-col justify-between p-3.5">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{pick.label}</span>
+                <div className="absolute inset-0 flex flex-col justify-between p-3.5 sm:p-4">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-bone/70">{pick.label}</span>
                   <div>
-                    <p className="font-display text-[1.75rem] leading-[0.92] tracking-wide text-bone">{pick.title}</p>
+                    <p className="break-words font-display text-[1.45rem] leading-[0.94] tracking-wide text-bone sm:text-[1.75rem]">{pick.title}</p>
                     <p className="mt-1.5 text-[11px] leading-snug text-mist">{pick.detail}</p>
                   </div>
                 </div>
